@@ -18,15 +18,17 @@ splits. At that risk aversion, variance and one bad day cost far more than a
 steady small gain earns, and any liquidation scores the -100 floor. So the
 bot is built to be boring on purpose:
 
-- **Diversified liquid basket, modest size.** SPY 18%, QQQ 12%, DIA 8%,
-  IWM 6%, AAPL 6%, MSFT 6%, NVDA 4% of equity at full deployment — 60% gross,
-  with 40% permanently in cash as ballast.
+- **Diversified liquid basket, modest size.** SPY 15%, QQQ 10%, DIA 7%,
+  IWM 5%, AAPL 5%, MSFT 5%, NVDA 3% of equity at full deployment — 50% gross,
+  with half permanently in cash as ballast. At gamma = 10 the
+  variance-optimal equity share is well under 100%, so this is sized for the
+  scoring function, not for raw return.
 - **Staggered entries.** Half the target 12 minutes after the open (skipping
   the opening auction spike), the rest two hours in — and the second tranche
   is skipped entirely if SPY is drifting down or the day is already red. A
   sharply down open halves even the first tranche.
 - **Mostly flat overnight.** 25 minutes before each close the book is trimmed
-  to a 25% core, so overnight gap risk is a quarter of intraday risk while a
+  to a 20% core, so overnight gap risk is a fifth of intraday risk while a
   small position still participates in overnight drift. On the final session
   (Dec 30) everything is flattened before the close.
 - **Hard daily stops.** Down 0.8% on the day: flatten everything and stop
